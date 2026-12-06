@@ -17,6 +17,7 @@ dependencies = [
   "batman-package>=2.4.9",
   "astroquery>=0.4.7",
   "pyyaml>=6.0",
+  "setuptools>=68",  # batman importa distutils; Python 3.12 lo eliminó
 ]
 
 [project.optional-dependencies]
