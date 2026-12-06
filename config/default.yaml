@@ -1,0 +1,23 @@
+# Objetivo del MVP. Ajustar tras elegir el sistema (issue: "Definir objetivo...").
+target: "Kepler-10"
+mission: "Kepler"        # Kepler | K2 | TESS
+cadence: "long"          # long | short
+sectors: null            # lista de sectores/quarters, o null para todos
+
+preprocess:
+  sigma_upper: 4.0       # clipping solo hacia arriba
+  flatten_window: 401    # en número de puntos; > 3x duración del tránsito
+
+search:
+  period_min_days: 0.5
+  period_max_days: 20.0
+  durations_hours: [1.0, 2.0, 3.0, 4.0]
+
+fit:
+  limb_darkening: "quadratic"
+  ld_coeffs: [0.4, 0.25]
+
+paths:
+  raw: "data/raw"
+  processed: "data/processed"
+  figures: "outputs/figures"

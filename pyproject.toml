@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mixcoatl"
+version = "0.1.0"
+description = "Detección de exoplanetas por tránsito con curvas de luz de Kepler/TESS"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "astropy>=6.0",
+  "lightkurve>=2.4",
+  "batman-package>=2.4.9",
+  "astroquery>=0.4.7",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+mcmc = ["emcee>=3.1", "corner>=2.2"]
+
+[project.scripts]
+mixcoatl = "mixcoatl.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "pending: funcionalidad aún no implementada (se reporta como xfail)",
+  "network: requiere conexión a internet (MAST / NASA Exoplanet Archive)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
